@@ -6,6 +6,7 @@
     </head>
     
     <body>
+        
         <style>
             body {
     
@@ -14,17 +15,21 @@
     justify-content: center;
     align-items: center;
     margin-top: 15%;
+    font-family: Arial, Helvetica, sans-serif;
+
     
 }
 
-.display{
+#display{
     height: 60px;
     padding: 20px;
     margin: 10px;
     text-align: right;
     background-color: #DCEFE6;
     width: 260px;
-    
+    border: 2px solid #a1d3b4;
+    font-size: 35px;
+
     
     
 }
@@ -78,51 +83,103 @@
         border-radius: 25px;
         width: 320px;
         background-color: whitesmoke;
-        border: 3px solid #8dc4a2
+        border: 3px solid #8dc4a2;
+        
         
     }
 
         </style>
         <div class="calculator">
-            <div class="display">
-                <h1>0</h1>
-            </div>
+            <div id="display">0</div>
                      <div class="buttons">
-            <button class="clears">AC</button>
-            <button class="clear">C</button>
-            <button class="operator">/</button>
-            <button class="operator">*</button>
+            <button class="clears"value="AC" onclick="clearAll()" >AC</button>
+            <button class="clear"value="C" onclick="clearOne()">C</button>
+            <button class="operator"value="/">/</button>
+            <button class="operator"value="*">*</button>
         </div>
         <div class="buttons">
-            <button class="digit">7</button>
-            <button class="digit">8</button>
-            <button class="digit">9</button>
-            <button class="operator">+</button>
+            <button class="digit"value="7" onclick="addValue('7')">7</button>
+            <button class="digit" value="8"onclick="addValue('8')">8</button>
+            <button class="digit" value="9"onclick="addValue('9')">9</button>
+            <button class="operator" value="+"onclick="addValue('+')">+</button>
 
         </div>
         <div class="buttons">
-            <button class="digit">4</button>
-            <button class="digit">5</button>
-            <button class="digit">6</button>
-            <button class="operator">-</button>
+            <button class="digit" value="4"onclick="addValue('4')">4</button>
+            <button class="digit" value="5"onclick="addValue('5')">5</button>
+            <button class="digit" value="6"onclick="addValue('6')">6</button>
+            <button class="operator" value="-"onclick="addValue('-')">-</button>
 
         </div>
         <div class="buttons">
-            <button class="digit">1</button>
-            <button class="digit">2</button>
-            <button class="digit">3</button>
-            <button class="operator">.</button>
-            
+            <button class="digit" value="1"onclick="addValue('1')">1</button>
+            <button class="digit" value="2"onclick="addValue('2')">2</button>
+            <button class="digit" value="3"onclick="addValue('3')">3</button>
+            <button class="operator" value="."onclick="addValue('.')">.</button> 
 
         </div>
         <div class="buttons">
-            <button class="digit">0</button>
-            <button class="digit">00</button>
-            <button class="equals">=</button>
+            <button class="digit" value="0"onclick="addValue('0')">0</button>
+            <button class="digit" value="00"onclick="addValue('00')">00</button>
+            <button class="equals" value="="onclick="addValue()">=</button>
             
             
         </div>
         <br><br>
         </div>
     </body>
+    <script>
+        
+let display = document.getElementById("display");
+
+let buttons = document.querySelectorAll("button");
+
+buttons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        let value = button.value;
+
+        if (value === "AC") {
+
+            display.innerText = "0";
+
+        }
+
+        else if (value === "C") {
+
+            display.innerText = display.innerText.slice(0, -1);
+
+            if (display.innerText === "") {
+                display.innerText = "0";
+            }
+
+        }
+
+        else if (value === "=") {
+
+            let answer = eval(display.innerText);
+
+            display.innerText = answer;
+
+        }
+
+        else {
+
+            if (display.innerText === "0") {
+                display.innerText = value;
+            }
+
+            else {
+                display.innerText += value;
+            }
+
+        }
+
+    });
+
+});
+
+    </script>
+
 </html>
